@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>貪食蛇遊戲啟動器</title>
+    <style>
+        /* 移除所有預設邊距 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* 泥土背景設計 - 已去除蛇動畫 */
+            background-color: #4d3319;
+            background-image: 
+                radial-gradient(circle at 2px 2px, #3e2723 1.5px, transparent 0),
+                radial-gradient(circle at 10px 10px, #5d4037 1px, transparent 0);
+            background-size: 15px 15px;
+            font-family: '微軟正黑體', sans-serif;
+            overflow: hidden;
+        }
+
+        /* 主選單容器 */
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px 40px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 6px solid #3e2723;
+            width: 350px;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #3e2723;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            font-weight: 900;
+        }
+
+        /* 按鈕群組 */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 20px;
+            font-size: 1.4rem;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            color: white;
+            position: relative;
+            top: 0;
+        }
+
+        /* 開始遊戲按鈕（綠色） */
+        .btn-start {
+            background: #4caf50;
+            box-shadow: 0 8px 0 #2e7d32;
+        }
+
+        .btn-start:hover {
+            top: -2px;
+            background: #45a049;
+            box-shadow: 0 10px 0 #2e7d32;
+        }
+
+        .btn-start:active {
+            top: 6px;
+            box-shadow: 0 2px 0 #2e7d32;
+        }
+
+        /* 退出按鈕（紅色） */
+        .btn-exit {
+            background: #f44336;
+            box-shadow: 0 8px 0 #c62828;
+        }
+
+        .btn-exit:hover {
+            top: -2px;
+            background: #d32f2f;
+            box-shadow: 0 10px 0 #c62828;
+        }
+
+        .btn-exit:active {
+            top: 6px;
+            box-shadow: 0 2px 0 #c62828;
+        }
+
+        /* 底部資訊 */
+        .footer-info {
+            margin-top: 25px;
+            font-size: 0.85rem;
+            color: #795548;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>貪食蛇遊戲</h1>
+        
+        <div class="btn-group">
+            <button class="btn-start" onclick="launchGame()">開始遊戲</button>
+            <button class="btn-exit" onclick="exitApp()">退出程式</button>
+        </div>
+
+        <div class="footer-info">
+            目標路徑: D:\Untitled1.exe
+        </div>
+    </div>
+
+    <script>
+        function launchGame() {
+            console.log("嘗試啟動遊戲...");
+            
+            // 嘗試導向本地檔案路徑
+            // 注意：現代瀏覽器出於安全原因，會阻擋直接執行 .exe
+            window.location.href = "file:///D:/Untitled1.exe";
+            
+            // 由於安全性限制，提供備用提示
+            setTimeout(() => {
+                alert("【啟動說明】\n\n由於瀏覽器安全限制，無法直接開啟執行檔。\n請確保您已手動執行 D:\\Untitled1.exe\n或將此 HTML 與 EXE 封裝在同一個啟動器中。");
+            }, 500);
+        }
+
+        function exitApp() {
+            if (confirm("確定要關閉選單嗎？")) {
+                window.close();
+                // 補償機制：若瀏覽器不允許 window.close()
+                alert("請直接關閉此瀏覽器分頁。");
+            }
+        }
+    </script>
+</body>
+</html>
